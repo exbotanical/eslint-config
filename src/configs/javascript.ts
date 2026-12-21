@@ -219,7 +219,7 @@ export class JavascriptConfig extends CustomConfig<AllOptions> {
             'TSExportAssignment',
           ],
           'no-sequences': ['error'],
-          'no-shadow-restricted-names': ['error'],
+          'no-shadow-restricted-names': ['error', { reportGlobalThis: false }],
           'no-throw-literal': ['warn'],
           'no-undef-init': ['error'],
           'no-unneeded-ternary': ['error', { defaultAssignment: false }],

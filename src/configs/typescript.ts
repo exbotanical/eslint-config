@@ -1,5 +1,6 @@
 import { CustomConfig } from '../base-config'
 import { GLOB_TS, GLOB_TSX } from '../filepaths'
+import { TYPESCRIPT_ESLINT_RECOMMENDED_RULES } from '../presets/typescript-eslint'
 import { interopDefault, renameRules } from '../utils'
 
 import type { AllOptions, OptionsTypeScriptParser } from '../options'
@@ -111,9 +112,7 @@ export class TypescriptConfig extends CustomConfig<OptionsTypescript> {
       this.createRuleConfig('rules', {
         files,
         rules: {
-          ...renameRules(plugin.configs['eslint-recommended'].overrides![0].rules!, {
-            '@typescript-eslint': 'ts',
-          }),
+          ...TYPESCRIPT_ESLINT_RECOMMENDED_RULES,
           ...renameRules(plugin.configs.strict.rules!, {
             '@typescript-eslint': 'ts',
           }),

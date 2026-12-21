@@ -1,5 +1,6 @@
 import { CustomConfig } from '../base-config'
 import { GLOB_MARKDOWN, GLOB_MARKDOWN_CODE } from '../filepaths'
+import { MARKDOWN_RECOMMENDED_RULES } from '../presets/markdown'
 import { interopDefault, mergeProcessors, processorPassThrough } from '../utils'
 
 import type { AllOptions, OptionsOverrides } from '../options'
@@ -48,7 +49,7 @@ export class MarkdownConfig extends CustomConfig<OptionsMarkdown> {
         files,
         language: 'markdown/gfm',
         rules: {
-          ...markdown.configs.recommended[0].rules,
+          ...MARKDOWN_RECOMMENDED_RULES,
           ...overrides,
         },
       }),

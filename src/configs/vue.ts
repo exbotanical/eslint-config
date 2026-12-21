@@ -1,6 +1,7 @@
 import { CustomConfig } from '../base-config'
 import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_VUE } from '../filepaths'
+import { VUE2_RECOMMENDED_RULES, VUE3_RECOMMENDED_RULES } from '../presets/vue'
 import { interopDefault, mergeProcessors } from '../utils'
 
 import type { AllOptions, OptionsHasTypeScript } from '../options'
@@ -103,17 +104,7 @@ export class VueConfig extends CustomConfig<OptionsVue> {
         rules: {
           ...pluginVue.configs.base.rules,
 
-          ...(vueVersion === 2
-            ? {
-                ...pluginVue.configs.essential.rules,
-                ...pluginVue.configs['strongly-recommended'].rules,
-                ...pluginVue.configs.recommended.rules,
-              }
-            : {
-                ...pluginVue.configs['vue3-essential'].rules,
-                ...pluginVue.configs['vue3-strongly-recommended'].rules,
-                ...pluginVue.configs['vue3-recommended'].rules,
-              }),
+          ...(vueVersion === 2 ? VUE2_RECOMMENDED_RULES : VUE3_RECOMMENDED_RULES),
 
           'node/prefer-global/process': 'off',
           'ts/explicit-function-return-type': 'off',
@@ -126,7 +117,6 @@ export class VueConfig extends CustomConfig<OptionsVue> {
           ],
           'vue/component-name-in-template-casing': ['error', 'PascalCase'],
           'vue/component-options-name-casing': ['error', 'PascalCase'],
-          'vue/component-tags-order': 'off',
           'vue/custom-event-name-casing': ['error', 'camelCase'],
           'vue/define-macros-order': [
             'error',
@@ -200,7 +190,7 @@ export class VueConfig extends CustomConfig<OptionsVue> {
           'vue/object-curly-spacing': ['error', 'always'],
           'vue/object-property-newline': [
             'error',
-            { allowMultiplePropertiesPerLine: true },
+            { allowAllPropertiesOnSameLine: true },
           ],
           'vue/operator-linebreak': ['error', 'before'],
           'vue/padding-line-between-blocks': ['error', 'always'],

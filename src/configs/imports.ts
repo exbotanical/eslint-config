@@ -1,5 +1,4 @@
-// @ts-expect-error -- no types
-import plugin from 'eslint-plugin-import'
+import plugin from 'eslint-plugin-import-x'
 
 import { CustomConfig } from '../base-config'
 import { GLOB_SCRIPTS } from '../filepaths'
@@ -19,7 +18,7 @@ export class ImportsConfig extends CustomConfig<AllOptions> {
       this.createRuleConfig('rules', {
         files: GLOB_SCRIPTS,
         plugins: {
-          import: plugin as any,
+          import: plugin,
         },
         rules: {
           'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],

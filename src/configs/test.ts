@@ -100,8 +100,7 @@ export class TestConfig extends CustomConfig<OptionsTest> {
     const extraConfigs: FlatConfigRecord[] = []
 
     if (cypress) {
-      // @ts-expect-error no types
-      const pluginCypress = await interopDefault(import('eslint-plugin-cypress/flat'))
+      const pluginCypress = await interopDefault(import('eslint-plugin-cypress'))
 
       extraConfigs.push(
         this.createRuleConfig('cypress/rules', {

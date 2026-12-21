@@ -1,4 +1,3 @@
-// @ts-expect-error -- no types
 import pluginComments from '@eslint-community/eslint-plugin-eslint-comments'
 import pluginUnicorn from 'eslint-plugin-unicorn'
 

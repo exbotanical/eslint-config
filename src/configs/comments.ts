@@ -1,4 +1,3 @@
-// @ts-expect-error -- no types
 import plugin from '@eslint-community/eslint-plugin-eslint-comments'
 
 import { CustomConfig } from '../base-config'
